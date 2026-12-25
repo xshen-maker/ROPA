@@ -1,0 +1,23 @@
+{
+  "schema": 3,
+  "training_template": "llama11b.json",
+  "models": {
+    "qwen2": "Qwen/Qwen2-0.5B",
+    "tinyllama": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T"
+  },
+  "settings": [
+    {"id": "integer", "head_dim": 128, "ratio": 2, "baseline": "cloning", "alpha": 0, "radius": 1,
+     "continuation_steps": 10000, "export_steps": [6000, 10000], "report_steps": [6000, 10000]},
+    {"id": "noninteger", "head_dim": 224, "ratio": 3.5, "baseline": "zero_padding", "alpha": 0.001, "radius": 2,
+     "continuation_steps": 30000, "export_steps": [6000, 10000, 18000, 30000], "report_steps": [18000, 30000]}
+  ],
+  "whitebox_sources": ["official", "trained"],
+  "whitebox_sequences": 8,
+  "whitebox_lengths": [8, 1024],
+  "ema_beta": 0.95,
+  "pilot_steps": 100,
+  "minimum_free_disk_gib": 1800,
+  "minimum_available_ram_gib": 128,
+  "time_to_loss_rule": "Earliest EMA training-loss point at or below the baseline final EMA and remaining so at all later logged steps. No crossing is reported explicitly.",
+  "timing_scope": "Source command wall time plus initialization plus target command wall time to crossing, including load/evaluation/checkpoint overhead and interrupted attempts. Harness and whitebox excluded. Report wall-hours and GPU-hours separately."
+}
